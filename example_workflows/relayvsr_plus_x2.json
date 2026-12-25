@@ -1,0 +1,643 @@
+{
+ "id": "07e6f0e0-53b8-4fdd-bfa5-63d6b5534d45",
+ "revision": 0,
+ "last_node_id": 138,
+ "last_link_id": 113,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    0,
+    0
+   ],
+   "size": [
+    300,
+    374
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "slot_index": 0,
+     "links": [
+      1
+     ]
+    }
+   ],
+   "widgets_values": [
+    "input.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "input.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "GetVideoComponents",
+   "pos": [
+    350,
+    0
+   ],
+   "size": [
+    225,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "slot_index": 0,
+     "links": [
+      105,
+      112
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "slot_index": 1,
+     "links": [
+      59
+     ]
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "slot_index": 2,
+     "links": [
+      28
+     ]
+    },
+    {
+     "name": "bit_depth",
+     "type": "COMBO",
+     "slot_index": 3,
+     "links": []
+    },
+    {
+     "name": "color_space",
+     "type": "COMBO",
+     "slot_index": 4,
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "UNETLoader",
+   "pos": [
+    0,
+    440
+   ],
+   "size": [
+    420,
+    82
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "UNETLoader",
+    "models": [
+     {
+      "name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors",
+      "directory": "diffusion_models"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "slot_index": 0,
+     "links": [
+      4,
+      106
+     ]
+    }
+   ],
+   "widgets_values": [
+    "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+    "default"
+   ],
+   "widgets_values_named": {
+    "unet_name": "relayvsr_x2_lightx2v_int8_convrot.safetensors",
+    "weight_dtype": "default"
+   },
+   "color": "#223",
+   "bgcolor": "#335"
+  },
+  {
+   "id": 6,
+   "type": "KSampler",
+   "pos": [
+    1010,
+    0
+   ],
+   "size": [
+    300,
+    474
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "KSampler"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 4
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 107
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 108
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 109
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "slot_index": 0,
+     "links": [
+      111
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    "fixed",
+    1,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "widgets_values_named": {
+    "seed": 0,
+    "control_after_generate": "fixed",
+    "steps": 1,
+    "cfg": 1,
+    "sampler_name": "euler",
+    "scheduler": "simple",
+    "denoise": 1
+   }
+  },
+  {
+   "id": 7,
+   "type": "VAELoader",
+   "pos": [
+    0,
+    570
+   ],
+   "size": [
+    420,
+    62
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "VAELoader",
+    "models": [
+     {
+      "name": "relayvsr_flash_vae_x2_fp32.safetensors",
+      "url": "https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors",
+      "directory": "vae"
+     }
+    ]
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "slot_index": 0,
+     "links": [
+      110
+     ]
+    }
+   ],
+   "widgets_values": [
+    "relayvsr_flash_vae_x2_fp32.safetensors"
+   ],
+   "widgets_values_named": {
+    "vae_name": "relayvsr_flash_vae_x2_fp32.safetensors"
+   },
+   "color": "#322",
+   "bgcolor": "#533"
+  },
+  {
+   "id": 100,
+   "type": "MarkdownNote",
+   "pos": [
+    0,
+    690
+   ],
+   "size": [
+    640,
+    330
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {},
+   "inputs": [],
+   "outputs": [],
+   "widgets_values": [
+    "## RelayVSR Plus, x2 example\n\n1. Pick your video in **Load Video**.\n2. Choose **mode** in RelayVSR Plus Conditioning:\n   - **fast**: start here.\n   - **steady**: only if fine texture visibly pulses. Slower.\n3. Run. **scale** 1 gives the full 2x size, 0.5 brings it back to the source size.\n\nKeep the KSampler at 1 step and cfg 1.\n\n**Models** ([Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR))\n- [relayvsr_x2_lightx2v_int8_convrot](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) in `models/diffusion_models`\n- [relayvsr_flash_vae_x2_fp32](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) in `models/vae`"
+   ],
+   "widgets_values_named": {
+    "text": "## RelayVSR Plus, x2 example\n\n1. Pick your video in **Load Video**.\n2. Choose **mode** in RelayVSR Plus Conditioning:\n   - **fast**: start here.\n   - **steady**: only if fine texture visibly pulses. Slower.\n3. Run. **scale** 1 gives the full 2x size, 0.5 brings it back to the source size.\n\nKeep the KSampler at 1 step and cfg 1.\n\n**Models** ([Comfy-Org/RelayVSR](https://huggingface.co/Comfy-Org/RelayVSR))\n- [relayvsr_x2_lightx2v_int8_convrot](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/diffusion_models/relayvsr_x2_lightx2v_int8_convrot.safetensors) in `models/diffusion_models`\n- [relayvsr_flash_vae_x2_fp32](https://huggingface.co/Comfy-Org/RelayVSR/resolve/main/vae/relayvsr_flash_vae_x2_fp32.safetensors) in `models/vae`"
+   },
+   "color": "#432",
+   "bgcolor": "#653"
+  },
+  {
+   "id": 105,
+   "type": "CreateVideo",
+   "pos": [
+    1710,
+    0
+   ],
+   "size": [
+    284,
+    174
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "showAdvanced": true,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0",
+    "Node name for S&R": "CreateVideo"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 113
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 28
+    },
+    {
+     "name": "audio",
+     "shape": 7,
+     "type": "AUDIO",
+     "link": 59
+    }
+   ],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      27
+     ]
+    }
+   ],
+   "widgets_values": [
+    30,
+    "auto",
+    "sRGB",
+    "auto",
+    "none"
+   ],
+   "widgets_values_named": {
+    "fps": 30,
+    "bit_depth": "auto",
+    "color_space": "sRGB",
+    "chroma_subsampling": "auto",
+    "codec": "none"
+   }
+  },
+  {
+   "id": 106,
+   "type": "SaveVideo",
+   "pos": [
+    2040,
+    0
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "cnr_id": "comfy-core",
+    "ver": "0.44.0"
+   },
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 27
+    }
+   ],
+   "outputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "video/RelayVSR_Plus",
+    "auto",
+    "auto",
+    "auto"
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "video/RelayVSR_Plus",
+    "format": "auto",
+    "format.codec": "auto",
+    "codec": "auto"
+   }
+  },
+  {
+   "id": 137,
+   "type": "RelayVSRPlusConditioning",
+   "pos": [
+    640,
+    0
+   ],
+   "size": [
+    320,
+    80
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "RelayVSRPlusConditioning"
+   },
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 106
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 105
+    }
+   ],
+   "outputs": [
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "links": [
+      107,
+      108
+     ]
+    },
+    {
+     "name": "latent",
+     "type": "LATENT",
+     "links": [
+      109
+     ]
+    }
+   ],
+   "widgets_values": [
+    "fast"
+   ],
+   "widgets_values_named": {
+    "mode": "fast"
+   }
+  },
+  {
+   "id": 138,
+   "type": "RelayVSRPlusDecode",
+   "pos": [
+    1360,
+    0
+   ],
+   "size": [
+    300,
+    194
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "RelayVSRPlusDecode"
+   },
+   "inputs": [
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 110
+    },
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 111
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 112
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      113
+     ]
+    }
+   ],
+   "widgets_values": [
+    1,
+    1,
+    "spline36",
+    "cuda",
+    false
+   ],
+   "widgets_values_named": {
+    "detail": 1,
+    "scale": 1,
+    "method": "spline36",
+    "resize_device": "cuda",
+    "debug_log": false
+   }
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "VIDEO"
+  ],
+  [
+   4,
+   4,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   28,
+   2,
+   2,
+   105,
+   1,
+   "FLOAT"
+  ],
+  [
+   59,
+   2,
+   1,
+   105,
+   2,
+   "AUDIO"
+  ],
+  [
+   105,
+   2,
+   0,
+   137,
+   1,
+   "IMAGE"
+  ],
+  [
+   106,
+   4,
+   0,
+   137,
+   0,
+   "MODEL"
+  ],
+  [
+   110,
+   7,
+   0,
+   138,
+   0,
+   "VAE"
+  ],
+  [
+   111,
+   6,
+   0,
+   138,
+   1,
+   "LATENT"
+  ],
+  [
+   112,
+   2,
+   0,
+   138,
+   2,
+   "IMAGE"
+  ],
+  [
+   113,
+   138,
+   0,
+   105,
+   0,
+   "IMAGE"
+  ],
+  [
+   107,
+   137,
+   0,
+   6,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   108,
+   137,
+   0,
+   6,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   109,
+   137,
+   1,
+   6,
+   3,
+   "LATENT"
+  ],
+  [
+   27,
+   105,
+   0,
+   106,
+   0,
+   "VIDEO"
+  ]
+ ],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4
+}
