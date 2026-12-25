@@ -1,7 +1,5 @@
 # ComfyUI-RelayVSR-Plus
 
-*[Tiếng Việt](README_vi.md)*
-
 Two nodes for [RelayVSR](https://github.com/kopperx/RelayVSR) video upscaling in ComfyUI. They replace the two original nodes and add:
 
 - a quicker decode
