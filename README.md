@@ -47,7 +47,7 @@
 - **`fast`** works like the native nodes: 1 keyframe every 15 frames, same pulse, quicker decode.
 - **`steady`** uses 1 keyframe every 7 frames and makes the detail follow the motion. This **reduces** the pulse but does not remove it, and it does not make the video sharper.
 
-> ⚠️ **`steady` is clearly slower**, most of all with the x2 model.
+> ⚠️ **`steady` is much slower**,
 
 ### Speed
 
@@ -57,8 +57,6 @@ Total time of KSampler + Decode compared with the native nodes. Lower is faster.
 |---|---|---|---|
 | **x4** | 100% | about 80% | about 115% |
 | **x2** | 100% | about 70% | about 230% |
-
-Measured on an RTX 3090 Ti with clips of about 240 frames. The x2 numbers come from two similar clips.
 
 ## What is different in the decode node?
 
