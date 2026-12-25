@@ -68,8 +68,8 @@ The finished video still has to fit in RAM. 10 seconds at 1440x2560 (240 frames)
 
 ## Settings
 
-- **`scale`**: downscales the finished video to save RAM and disk space. 0.5 halves the width and height. **1 bypasses the downscale.**
-- **`method`**: the scaling algorithm used for the downscale. `spline36` is a good default.
+- **`scale`**: downscales the finished video to save RAM and disk space. 0.5 halves the width and height. **The value = 1.000 bypasses the downscale.**
+- **`method`**: the scaling algorithm used for the downscale. 
 
 ## Credits and licence
 
